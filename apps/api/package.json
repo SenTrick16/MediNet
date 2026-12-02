@@ -1,0 +1,37 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node --import tsx src/server.ts",
+    "test": "node --test --test-concurrency=1 --test-force-exit --import tsx test/auth.test.ts test/appointments.test.ts test/reports.test.ts test/admin_doctors.test.ts test/multihospital.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.23.13"
+  },
+  "dependencies": {
+    "@hms/crypto": "file:../../packages/crypto",
+    "@hms/database": "file:../../packages/database",
+    "@types/luxon": "^3.7.6",
+    "@types/pdfkit": "^0.17.6",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "luxon": "^3.7.2",
+    "pdfkit": "^0.20.2",
+    "zod": "^4.5.4"
+  },
+  "type": "module"
+}

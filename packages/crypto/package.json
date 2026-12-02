@@ -1,0 +1,22 @@
+{
+  "name": "@hms/crypto",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "node --test --test-force-exit --import tsx test/crypto.test.ts",
+    "build": "tsc"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@noble/post-quantum": "^0.7.1",
+    "argon2": "^0.45.1"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "devDependencies": {
+    "@types/node": "^26.5.0"
+  }
+}

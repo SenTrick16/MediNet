@@ -1,0 +1,376 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  role         String   // SUPER_ADMIN, HOSPITAL_ADMIN, DOCTOR, PATIENT
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  patientProfile PatientProfile?
+  doctorProfile  DoctorProfile?
+  adminProfile   AdminProfile?
+
+  hospitalMemberships HospitalMembership[]
+  auditLogs           AuditLog[]
+}
+
+model Hospital {
+  id           String   @id @default(uuid())
+  name         String
+  slug         String   @unique
+  hospitalCode String   @unique // e.g. CCH-001, ADH-002, SMC-003, LLH-004
+  logo         String?
+  description  String?
+  address      String
+  city         String
+  state        String
+  phone        String
+  email        String
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  memberships       HospitalMembership[]
+  departments       Department[]
+  doctors           DoctorProfile[]
+  adminProfiles     AdminProfile[]
+  hospitalPatients  HospitalPatientProfile[]
+  appointments      Appointment[]
+  medicalRecords    MedicalRecord[]
+  medicalReports    MedicalReport[]
+  cryptographicKeys CryptographicKey[]
+  auditLogs         AuditLog[]
+
+  // Transfer & Share relations
+  outgoingTransfers InterHospitalTransfer[] @relation("SourceHospitalTransfers")
+  incomingTransfers InterHospitalTransfer[] @relation("DestinationHospitalTransfers")
+  outgoingConsents  PatientConsent[]        @relation("SourceHospitalConsents")
+  incomingConsents  PatientConsent[]        @relation("DestinationHospitalConsents")
+  outgoingShares    MedicalRecordShare[]    @relation("SourceHospitalShares")
+  incomingShares    MedicalRecordShare[]    @relation("DestinationHospitalShares")
+}
+
+model HospitalMembership {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  hospitalId String
+  hospital   Hospital @relation(fields: [hospitalId], references: [id])
+  role       String   // HOSPITAL_ADMIN, DOCTOR, PATIENT
+  status     String   @default("ACTIVE") // ACTIVE, SUSPENDED
+  joinedAt   DateTime @default(now())
+
+  @@unique([userId, hospitalId])
+}
+
+model PatientProfile {
+  id                   String   @id @default(uuid())
+  userId               String   @unique
+  user                 User     @relation(fields: [userId], references: [id])
+  
+  encryptedFullName    String
+  encryptedDateOfBirth String?
+  encryptedPhoneNumber String?
+  encryptedAddress     String?
+  encryptedMedicalHistory String?
+  
+  emailHash            String?  @unique
+  phoneHash            String?
+
+  hospitalProfiles     HospitalPatientProfile[]
+  appointments         Appointment[]
+  medicalRecords       MedicalRecord[]
+  consents             PatientConsent[]
+  transfers            InterHospitalTransfer[]
+  recordShares         MedicalRecordShare[]
+}
+
+model HospitalPatientProfile {
+  id                String         @id @default(uuid())
+  hospitalId        String
+  hospital          Hospital       @relation(fields: [hospitalId], references: [id])
+  patientId         String
+  patient           PatientProfile @relation(fields: [patientId], references: [id])
+  hospitalPatientId String         // e.g. CCH-P-1001, unique per hospital
+  registrationDate  DateTime       @default(now())
+  patientStatus     String         @default("ACTIVE") // ACTIVE, INACTIVE, DISCHARGED
+  createdAt         DateTime       @default(now())
+
+  @@unique([hospitalId, patientId])
+  @@unique([hospitalId, hospitalPatientId])
+}
+
+model DoctorProfile {
+  id                 String   @id @default(uuid())
+  userId             String   @unique
+  user               User     @relation(fields: [userId], references: [id])
+  
+  hospitalId         String?
+  hospital           Hospital? @relation(fields: [hospitalId], references: [id])
+
+  firstName          String
+  lastName           String
+  specialization     String?
+  qualification      String?
+  registrationNumber String?
+  departmentId       String?
+  department         Department? @relation(fields: [departmentId], references: [id])
+  
+  appointments   Appointment[]
+  reports        MedicalReport[] @relation("DoctorReports")
+  medicalRecords MedicalRecord[] @relation("DoctorMedicalRecords")
+}
+
+model AdminProfile {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id])
+  
+  hospitalId     String?  // Nullable: null for SUPER_ADMIN, set for HOSPITAL_ADMIN
+  hospital       Hospital? @relation(fields: [hospitalId], references: [id])
+
+  firstName      String
+  lastName       String
+  isSuperAdmin   Boolean  @default(false)
+  
+  reportsApproved MedicalReport[] @relation("AdminReports")
+}
+
+model Department {
+  id          String   @id @default(uuid())
+  hospitalId  String?
+  hospital    Hospital? @relation(fields: [hospitalId], references: [id])
+  name        String
+  description String?
+  doctors     DoctorProfile[]
+
+  @@unique([hospitalId, name])
+}
+
+model Appointment {
+  id               String            @id @default(uuid())
+  hospitalId       String?
+  hospital         Hospital?         @relation(fields: [hospitalId], references: [id])
+  patientId        String
+  patient          PatientProfile    @relation(fields: [patientId], references: [id])
+  doctorId         String
+  doctor           DoctorProfile     @relation(fields: [doctorId], references: [id])
+  scheduledAt      DateTime
+  durationMinutes  Int               @default(30)
+  status           String            @default("PENDING") // PENDING, CONFIRMED, COMPLETED, CANCELLED, REJECTED
+  reasonForVisit   String?
+  notes            String?           
+  
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  report           MedicalReport?
+}
+
+model MedicalRecord {
+  id               String            @id @default(uuid())
+  hospitalId       String?
+  hospital         Hospital?         @relation(fields: [hospitalId], references: [id])
+  patientId        String
+  patient          PatientProfile    @relation(fields: [patientId], references: [id])
+  doctorId         String?
+  doctor           DoctorProfile?    @relation("DoctorMedicalRecords", fields: [doctorId], references: [id])
+  recordType       String            @default("CLINICAL_NOTE") // CLINICAL_NOTE, LAB_RESULT, DISCHARGE_SUMMARY, PRESCRIPTION
+  title            String            @default("Medical Consultation Record")
+  documentReference String?          
+  encryptedPayload String            // Encrypted via hospital ML-KEM or AES-256-GCM
+  
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model MedicalReport {
+  id                   String            @id @default(uuid())
+  hospitalId           String?
+  hospital             Hospital?         @relation(fields: [hospitalId], references: [id])
+  appointmentId        String            @unique
+  appointment          Appointment       @relation(fields: [appointmentId], references: [id])
+  
+  doctorId             String
+  doctor               DoctorProfile     @relation("DoctorReports", fields: [doctorId], references: [id])
+  
+  adminId              String?
+  admin                AdminProfile?     @relation("AdminReports", fields: [adminId], references: [id])
+  
+  status               String            @default("DRAFT") // DRAFT, PENDING_ADMIN_REVIEW, CORRECTION_REQUESTED, APPROVED, REJECTED
+  
+  // Clinical Fields
+  reasonForVisit       String?
+  symptoms             String?
+  clinicalObservations String?
+  primaryDiagnosis     String?
+  secondaryDiagnosis   String?
+  diagnosisCategory    String?
+  treatment            String?
+  recommendations      String?
+  followUpRequired     Boolean           @default(false)
+  followUpDate         DateTime?
+  notes                String?
+  
+  // Versioning and Review
+  version              Int               @default(1)
+  correctionComment    String?
+  
+  // Cryptography
+  documentHash         String?
+  pdfUrl               String?
+  signature            ReportSignature?
+  
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model ReportSignature {
+  id               String            @id @default(uuid())
+  reportId         String            @unique
+  report           MedicalReport     @relation(fields: [reportId], references: [id])
+  
+  algorithm        String
+  keyId            String
+  signatureBytes   String            
+  signedAt         DateTime          @default(now())
+}
+
+model PatientConsent {
+  id                    String            @id @default(uuid())
+  patientId             String
+  patient               PatientProfile    @relation(fields: [patientId], references: [id])
+  sourceHospitalId      String
+  sourceHospital        Hospital          @relation("SourceHospitalConsents", fields: [sourceHospitalId], references: [id])
+  destinationHospitalId String
+  destinationHospital   Hospital          @relation("DestinationHospitalConsents", fields: [destinationHospitalId], references: [id])
+  recipientDoctorId     String?
+  purpose               String            // SECOND_OPINION, TRANSFER_OF_CARE, CONTINUING_TREATMENT, EMERGENCY
+  consentScope          String            @default("SELECTED_RECORDS") // ALL_RECORDS, SELECTED_RECORDS
+  selectedRecordIds     String            // JSON Array string: ["id1", "id2"]
+  consentVersion        Int               @default(1)
+  consentStatus         String            @default("PENDING") // PENDING, APPROVED, REJECTED, REVOKED, EXPIRED
+  grantedAt             DateTime?
+  expiresAt             DateTime?
+  revokedAt             DateTime?
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  transfers             InterHospitalTransfer[]
+  shares                MedicalRecordShare[]
+}
+
+model InterHospitalTransfer {
+  id                    String            @id @default(uuid())
+  sourceHospitalId      String
+  sourceHospital        Hospital          @relation("SourceHospitalTransfers", fields: [sourceHospitalId], references: [id])
+  destinationHospitalId String
+  destinationHospital   Hospital          @relation("DestinationHospitalTransfers", fields: [destinationHospitalId], references: [id])
+  patientId             String
+  patient               PatientProfile    @relation(fields: [patientId], references: [id])
+  initiatedBy           String            // PATIENT, DOCTOR, HOSPITAL_ADMIN
+  clinicalReason        String
+  transferType          String            @default("PERMANENT_TRANSFER") // PERMANENT_TRANSFER, SECOND_OPINION, SIMULTANEOUS_CARE
+  consentId             String?
+  consent               PatientConsent?   @relation(fields: [consentId], references: [id])
+  transferStatus        String            @default("REQUESTED") // REQUESTED, APPROVED, DISPATCHED, RECEIVED, REJECTED, CANCELLED
+  
+  // PQC Transfer Package & Manifest
+  transferManifest      String?           // JSON string of manifest metadata
+  manifestSignature     String?           // Base64 ML-DSA-65 signature by source hospital
+  signingKeyId          String?           // ML-DSA Key ID
+  encryptedPackage      String?           // Base64 AES-256-GCM encrypted package containing records
+  kemCiphertext         String?           // Base64 ML-KEM-768 ciphertext for destination hospital
+  nonce                 String?           // Base64 AES-GCM IV (96-bit)
+  authTag               String?           // Base64 AES-GCM Auth Tag
+  recipientDoctorId     String?           // Specific recipient doctor if designated
+  
+  requestedAt           DateTime          @default(now())
+  approvedAt            DateTime?
+  dispatchedAt          DateTime?
+  receivedAt            DateTime?
+  completedAt           DateTime?
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+}
+
+model MedicalRecordShare {
+  id                    String            @id @default(uuid())
+  sourceHospitalId      String
+  sourceHospital        Hospital          @relation("SourceHospitalShares", fields: [sourceHospitalId], references: [id])
+  destinationHospitalId String
+  destinationHospital   Hospital          @relation("DestinationHospitalShares", fields: [destinationHospitalId], references: [id])
+  patientId             String
+  patient               PatientProfile    @relation(fields: [patientId], references: [id])
+  recipientDoctorId     String?
+  consentId             String?
+  consent               PatientConsent?   @relation(fields: [consentId], references: [id])
+  selectedRecordIds     String            // JSON Array string
+  purpose               String
+  accessStart           DateTime          @default(now())
+  accessExpiry          DateTime?
+  status                String            @default("ACTIVE") // ACTIVE, REVOKED, EXPIRED
+  revokedAt             DateTime?
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+}
+
+model CryptographicKey {
+  id                String            @id @default(uuid())
+  hospitalId        String?           // Nullable: null for platform-level keys, set for hospital-specific keys
+  hospital          Hospital?         @relation(fields: [hospitalId], references: [id])
+  algorithm         String            // ML-KEM-768, ML-DSA-65
+  purpose           String            // SIGNATURE, ENCRYPTION
+  version           Int               @default(1)
+  status            String            @default("ACTIVE") // ACTIVE, RETIRED, REVOKED
+  
+  publicKeyBytes    String            // Base64 public key
+  privateKeyBytes   String?           // Protected envelope encrypted via Master KEK
+  keyEncryptionType String?          @default("LOCAL_KEK") // LOCAL_KEK, KMS, HSM
+  
+  createdAt         DateTime          @default(now())
+  expiresAt         DateTime?
+  revokedAt         DateTime?
+}
+
+model AuditLog {
+  id                    String            @id @default(uuid())
+  hospitalId            String?
+  hospital              Hospital?         @relation(fields: [hospitalId], references: [id])
+  userId                String?
+  user                  User?             @relation(fields: [userId], references: [id])
+  role                  String?
+  patientId             String?
+  action                String
+  resourceType          String
+  resourceId            String
+  sourceHospitalId      String?
+  destinationHospitalId String?
+  consentId             String?
+  success               Boolean
+  ipAddress             String?
+  reason                String?
+  timestamp             DateTime          @default(now())
+}
+
+model PasswordResetToken {
+  id          String   @id @default(uuid())
+  email       String
+  otpHash     String
+  token       String   @unique
+  attempts    Int      @default(0)
+  maxAttempts Int      @default(5)
+  expiresAt   DateTime
+  used        Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}

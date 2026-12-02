@@ -1,0 +1,1065 @@
+[
+  {
+    "slide_num": 1,
+    "shapes": [
+      {
+        "name": "Text Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 0,
+        "top": 2705100,
+        "width": 12192000,
+        "height": 1816100,
+        "text": ""
+      },
+      {
+        "name": "Title 3",
+        "type": "PLACEHOLDER (14)",
+        "left": 1439863,
+        "top": 304800,
+        "width": 9144000,
+        "height": 1635125,
+        "text": "PQC Based Hospital Management System"
+      },
+      {
+        "name": "Subtitle 4",
+        "type": "PLACEHOLDER (14)",
+        "left": 4402138,
+        "top": 3176588,
+        "width": 4613275,
+        "height": 874712,
+        "text": "Supervisor name:\nDr. Punya Prasanna Paltani"
+      },
+      {
+        "name": "TextBox 8",
+        "type": "TEXT_BOX (17)",
+        "left": 9264650,
+        "top": 3246438,
+        "width": 3106738,
+        "height": 463550,
+        "text": "Date:06/10/2026"
+      },
+      {
+        "name": "Footer Placeholder 9",
+        "type": "TEXT_BOX (17)",
+        "left": 3009900,
+        "top": 6492875,
+        "width": 6005513,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      },
+      {
+        "name": "Subtitle 4",
+        "type": "TEXT_BOX (17)",
+        "left": 0,
+        "top": 2701925,
+        "width": 4565650,
+        "height": 606425,
+        "text": "Group Member name:\nAditya Goyal (241000006)\nPalak Vastrakar(241000059)\nSrishti Tripathi(241000078)"
+      }
+    ]
+  },
+  {
+    "slide_num": 2,
+    "shapes": [
+      {
+        "name": "Content Placeholder 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 331788,
+        "top": 977900,
+        "width": 10515600,
+        "height": 4646613,
+        "text": "Introduction\nMotivation: Issues and Challenges\nLiterature Review\nProblem definition \nResearch Gap\nObjectives\nProposed Framework/Methodology \nCryptographic Framework\nPatient / Doctor / Admin Workflow\nSystem Module &Database description\nExperimental results\nSecurity Analysis\nConclusion\n Future Directions\n\n"
+      },
+      {
+        "name": "Title 2",
+        "type": "PLACEHOLDER (14)",
+        "left": 103188,
+        "top": 44450,
+        "width": 10515600,
+        "height": 1044575,
+        "text": "Content"
+      },
+      {
+        "name": "Date Placeholder 3",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6557963,
+        "width": 2209800,
+        "height": 300037,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Footer Placeholder 4",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      },
+      {
+        "name": "Slide Number Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 9629775,
+        "top": 6492875,
+        "width": 1979613,
+        "height": 365125,
+        "text": "2"
+      }
+    ]
+  },
+  {
+    "slide_num": 3,
+    "shapes": [
+      {
+        "name": "Title 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 838200,
+        "top": 85725,
+        "width": 9761538,
+        "height": 1325563,
+        "text": "Introduction"
+      },
+      {
+        "name": "Content Placeholder 2",
+        "type": "PLACEHOLDER (14)",
+        "left": 838200,
+        "top": 1660525,
+        "width": 10515600,
+        "height": 4351338,
+        "text": "Hospitals handle highly sensitive information such as patient details, medical reports, prescriptions, and appointments.\nTraditional security methods may face future threats from large-scale quantum computers.\nPost-Quantum Cryptography (PQC) provides cryptographic algorithms designed to resist quantum attacks.\nThis project develops a secure hospital management system using PQC techniques.\nThe system contains three portals:\nPatient Portal\nDoctor Portal\nAdmin Portal\nML-KEM-768 is used for post-quantum key establishment.\nML-DSA-65 is used for digital signatures and medical-report verification.\n"
+      },
+      {
+        "name": "Date Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6518275,
+        "width": 2209800,
+        "height": 300038,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Slide Number Placeholder 6",
+        "type": "PLACEHOLDER (14)",
+        "left": 9607550,
+        "top": 6453188,
+        "width": 1979613,
+        "height": 365125,
+        "text": "3"
+      },
+      {
+        "name": "Footer Placeholder 9",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      }
+    ]
+  },
+  {
+    "slide_num": 4,
+    "shapes": [
+      {
+        "name": "Title 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 838200,
+        "top": 365125,
+        "width": 9761538,
+        "height": 1325563,
+        "text": "Motivation : Issues and Challenges   "
+      },
+      {
+        "name": "Content Placeholder 2",
+        "type": "PLACEHOLDER (14)",
+        "left": 838200,
+        "top": 1997075,
+        "width": 10515600,
+        "height": 4351338,
+        "text": "Medical records contain highly sensitive patient information.\nUnauthorized modification of medical reports can be dangerous.\nTraditional public-key cryptography may be vulnerable to future quantum attacks.\nNeed for confidentiality, integrity, authentication, and secure access.\nNeed to detect whether an approved report has been tampered with.\n"
+      },
+      {
+        "name": "Date Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6518275,
+        "width": 2209800,
+        "height": 300038,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Slide Number Placeholder 6",
+        "type": "PLACEHOLDER (14)",
+        "left": 9607550,
+        "top": 6453188,
+        "width": 1979613,
+        "height": 365125,
+        "text": "4"
+      },
+      {
+        "name": "Footer Placeholder 9",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      }
+    ]
+  },
+  {
+    "slide_num": 5,
+    "shapes": [
+      {
+        "name": "Title 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 342900,
+        "width": 9761538,
+        "height": 1325563,
+        "text": "Literature Review"
+      },
+      {
+        "name": "Date Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6518275,
+        "width": 2209800,
+        "height": 300038,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Slide Number Placeholder 6",
+        "type": "PLACEHOLDER (14)",
+        "left": 9607550,
+        "top": 6453188,
+        "width": 1979613,
+        "height": 365125,
+        "text": "5"
+      },
+      {
+        "name": "Footer Placeholder 9",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      },
+      {
+        "name": "Content Placeholder 4",
+        "type": "TABLE (19)",
+        "left": 447675,
+        "top": 1781175,
+        "width": 10906125,
+        "height": 4410075,
+        "table": [
+          [
+            "Paper",
+            "Technique",
+            "Application",
+            "Limitation"
+          ],
+          [
+            "Kumar et al., 2023",
+            "Kyber + AES-GCM",
+            "Secure eHealth Records",
+            "No ML-DSA report signing"
+          ],
+          [
+            "Olushola & Meenakshi, 2026",
+            "ML-KEM + ML-DSA + AES-GCM",
+            "PQC Secure Communication",
+            "Not a complete hospital system"
+          ],
+          [
+            "Desai et al., 2026",
+            "ML-KEM-768 + AES-256-GCM + ML-DSA-65",
+            "Healthcare Data Pipeline",
+            "Focuses on pharmacovigilance"
+          ],
+          [
+            "CITADEL, 2026",
+            "ML-KEM-768 + ML-DSA-65 + Blockchain",
+            "Privacy-Preserving EHR",
+            "Complex blockchain/FL architecture"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slide_num": 6,
+    "shapes": [
+      {
+        "name": "Content Placeholder 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 698500,
+        "top": 1690688,
+        "width": 10515600,
+        "height": 4351337,
+        "text": "Existing hospital systems mainly focus on data management and access control.\nSensitive medical information requires strong protection against unauthorized access and modification.\nTraditional public-key cryptography may not provide long-term protection against quantum attacks.\nThere is a need for a hospital system that integrates:\nPost-quantum key establishment\nSecure data encryption\nDigital signatures\nMedical-report verification\nRole-based access control\nTherefore, the project aims to develop a PQC-enabled secure hospital management system.\n"
+      },
+      {
+        "name": "Title 2",
+        "type": "PLACEHOLDER (14)",
+        "left": 609600,
+        "top": 365125,
+        "width": 9779000,
+        "height": 1325563,
+        "text": "Problem Definition"
+      },
+      {
+        "name": "Date Placeholder 3",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6557963,
+        "width": 2209800,
+        "height": 300037,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Footer Placeholder 4",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      },
+      {
+        "name": "Slide Number Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 9629775,
+        "top": 6492875,
+        "width": 1979613,
+        "height": 365125,
+        "text": "6"
+      }
+    ]
+  },
+  {
+    "slide_num": 7,
+    "shapes": [
+      {
+        "name": "Title 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 838200,
+        "top": 365125,
+        "width": 9761538,
+        "height": 1325563,
+        "text": "Research Gap   "
+      },
+      {
+        "name": "Content Placeholder 2",
+        "type": "PLACEHOLDER (14)",
+        "left": 838200,
+        "top": 1825625,
+        "width": 10515600,
+        "height": 4351338,
+        "text": "1. Limited PQC integration in healthcare workflows\nMany healthcare systems focus on conventional security without integrating post-quantum cryptography into complete healthcare workflows.\n2. Medical-report authenticity\nSecure storage alone does not guarantee that an approved medical report has not been modified after generation.\n3. Practical PQC implementation\nThere is a need to combine PQC algorithms with practical technologies such as AES-GCM, authentication, role-based access control, and audit logging in one system.\n"
+      },
+      {
+        "name": "Date Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6518275,
+        "width": 2209800,
+        "height": 300038,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Slide Number Placeholder 6",
+        "type": "PLACEHOLDER (14)",
+        "left": 9607550,
+        "top": 6453188,
+        "width": 1979613,
+        "height": 365125,
+        "text": "7"
+      },
+      {
+        "name": "Footer Placeholder 9",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      }
+    ]
+  },
+  {
+    "slide_num": 8,
+    "shapes": [
+      {
+        "name": "Content Placeholder 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 838200,
+        "top": 1825625,
+        "width": 10515600,
+        "height": 4351338,
+        "text": "Develop a secure hospital management system with three different portals.\nImplement ML-KEM-768 for post-quantum key establishment.\nUse AES-256-GCM for data encryption.\nUse SHA-256 + ML-DSA-65 for report signing and verification.\nImplement secure authentication and role-based access control.\n"
+      },
+      {
+        "name": "Title 2",
+        "type": "PLACEHOLDER (14)",
+        "left": 838200,
+        "top": 365125,
+        "width": 10515600,
+        "height": 1325563,
+        "text": "Objectives"
+      },
+      {
+        "name": "Date Placeholder 3",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6557963,
+        "width": 2209800,
+        "height": 300037,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Footer Placeholder 4",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      },
+      {
+        "name": "Slide Number Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 9629775,
+        "top": 6492875,
+        "width": 1979613,
+        "height": 365125,
+        "text": "8"
+      }
+    ]
+  },
+  {
+    "slide_num": 9,
+    "shapes": [
+      {
+        "name": "Title 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 0,
+        "top": 50800,
+        "width": 9761538,
+        "height": 1325563,
+        "text": "Proposed Framework/Methodology   "
+      },
+      {
+        "name": "Content Placeholder 2",
+        "type": "PLACEHOLDER (14)",
+        "left": 114300,
+        "top": 1352550,
+        "width": 6483350,
+        "height": 4826000,
+        "text": "User logs into the appropriate portal.\nAuthentication is performed using secure password hashing and JWT.\nRole-based authorization controls access to resources.\nDoctor creates and submits a medical report.\nAdmin reviews and approves the report.\nApproved report is converted into a PDF.\nSHA-256 generates the document hash.\nML-DSA-65 signs the document hash.\nSignature and related information are stored.\nLater, the PDF can be verified for authenticity and integrity.\n"
+      },
+      {
+        "name": "Date Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6518275,
+        "width": 2209800,
+        "height": 300038,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Slide Number Placeholder 6",
+        "type": "PLACEHOLDER (14)",
+        "left": 9607550,
+        "top": 6453188,
+        "width": 1979613,
+        "height": 365125,
+        "text": "9"
+      },
+      {
+        "name": "Footer Placeholder 9",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      },
+      {
+        "name": "Picture 2",
+        "type": "PICTURE (13)",
+        "left": 8153400,
+        "top": 50800,
+        "width": 3949700,
+        "height": 6442075
+      }
+    ]
+  },
+  {
+    "slide_num": 10,
+    "shapes": [
+      {
+        "name": "Title 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 388938,
+        "top": -76200,
+        "width": 9761537,
+        "height": 1325563,
+        "text": "Cryptographic Framework"
+      },
+      {
+        "name": "Date Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6518275,
+        "width": 2209800,
+        "height": 300038,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Slide Number Placeholder 6",
+        "type": "PLACEHOLDER (14)",
+        "left": 9607550,
+        "top": 6453188,
+        "width": 1979613,
+        "height": 365125,
+        "text": "10"
+      },
+      {
+        "name": "Footer Placeholder 9",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      },
+      {
+        "name": "Content Placeholder 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 315913,
+        "top": 1233488,
+        "width": 2470150,
+        "height": 968375,
+        "text": "Key Establishment\n      ML-KEM-768\n"
+      },
+      {
+        "name": "Picture 4",
+        "type": "PICTURE (13)",
+        "left": 388938,
+        "top": 2098675,
+        "width": 1949450,
+        "height": 4116388
+      },
+      {
+        "name": "TextBox 6",
+        "type": "TEXT_BOX (17)",
+        "left": 2974975,
+        "top": 1092200,
+        "width": 6219825,
+        "height": 1138238,
+        "text": "Data Encryption\nAES-256-GCM\n"
+      },
+      {
+        "name": "Picture 10",
+        "type": "PICTURE (13)",
+        "left": 2903538,
+        "top": 2098675,
+        "width": 1885950,
+        "height": 4116388
+      },
+      {
+        "name": "TextBox 12",
+        "type": "TEXT_BOX (17)",
+        "left": 5367338,
+        "top": 1090613,
+        "width": 6219825,
+        "height": 708025,
+        "text": "Digital Signature\nSHA-256 + ML-DSA-65"
+      },
+      {
+        "name": "Picture 14",
+        "type": "PICTURE (13)",
+        "left": 5686425,
+        "top": 2098675,
+        "width": 1885950,
+        "height": 4116388
+      },
+      {
+        "name": "TextBox 16",
+        "type": "TEXT_BOX (17)",
+        "left": 8769350,
+        "top": 1295400,
+        "width": 1465263,
+        "height": 400050,
+        "text": "Verification"
+      },
+      {
+        "name": "Picture 18",
+        "type": "PICTURE (13)",
+        "left": 8558213,
+        "top": 2098675,
+        "width": 1885950,
+        "height": 4154488
+      }
+    ]
+  },
+  {
+    "slide_num": 11,
+    "shapes": [
+      {
+        "name": "Title 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 69850,
+        "top": 0,
+        "width": 9761538,
+        "height": 1325563,
+        "text": "Patient / Doctor / Admin Workflow"
+      },
+      {
+        "name": "Date Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6518275,
+        "width": 2209800,
+        "height": 300038,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Slide Number Placeholder 6",
+        "type": "PLACEHOLDER (14)",
+        "left": 9607550,
+        "top": 6453188,
+        "width": 1979613,
+        "height": 365125,
+        "text": "11"
+      },
+      {
+        "name": "Footer Placeholder 9",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      },
+      {
+        "name": "Content Placeholder 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 315913,
+        "top": 1233488,
+        "width": 3195637,
+        "height": 3695700,
+        "text": "     Patient\nLogin securely.\nView profile.\nBook appointments.\nView medical reports.\nDownload approved reports.\nVerify report authenticity.\n"
+      },
+      {
+        "name": "TextBox 6",
+        "type": "TEXT_BOX (17)",
+        "left": 3824288,
+        "top": 1149350,
+        "width": 3054350,
+        "height": 3846513,
+        "text": "         Doctor\nView appointments.\nManage patient consultations.\nCreate medical reports.\nSave drafts.\nSubmit reports for admin review.\n"
+      },
+      {
+        "name": "TextBox 12",
+        "type": "TEXT_BOX (17)",
+        "left": 7386638,
+        "top": 1204913,
+        "width": 3871912,
+        "height": 3724275,
+        "text": "        Admin\nManage users and system activities.\nReview submitted reports.\nApprove or reject reports.\nRequest corrections.\nSign approved reports.\nMaintain audit information.\n"
+      }
+    ]
+  },
+  {
+    "slide_num": 12,
+    "shapes": [
+      {
+        "name": "Content Placeholder 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 374650,
+        "top": 1252538,
+        "width": 10515600,
+        "height": 4352925,
+        "text": "System Modules\nPatient Portal: Appointments, reports, and report verification.\nDoctor Portal: Patient appointments and medical-report creation.\nAdmin Portal: Report review, approval, and signing.\nAuthentication: JWT, Argon2, and role-based access.\nAudit System: Records important security-related activities.\nDatabase Description\nORM: Prisma\nDatabase: SQLite\nUser Management: Users and role information.\nHealthcare Data: Patients, doctors, appointments, and reports.\nSecurity Data: Cryptographic keys, signatures, and audit logs.\n"
+      },
+      {
+        "name": "Title 2",
+        "type": "PLACEHOLDER (14)",
+        "left": 249238,
+        "top": 0,
+        "width": 10515600,
+        "height": 1325563,
+        "text": "System Module &Database description"
+      },
+      {
+        "name": "Date Placeholder 3",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6557963,
+        "width": 2209800,
+        "height": 300037,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Footer Placeholder 4",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      },
+      {
+        "name": "Slide Number Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 9629775,
+        "top": 6492875,
+        "width": 1979613,
+        "height": 365125,
+        "text": "12"
+      }
+    ]
+  },
+  {
+    "slide_num": 13,
+    "shapes": [
+      {
+        "name": "Content Placeholder 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 131763,
+        "top": 1082675,
+        "width": 4567237,
+        "height": 4692650,
+        "text": "Cryptographic Testing\nSuccessfully generated ML-KEM-768 key pairs.\nSuccessfully performed KEM encapsulation and decapsulation.\nGenerated matching shared secrets.\nSuccessfully encrypted and decrypted data using AES-256-GCM.\nSuccessfully generated ML-DSA-65 signatures.\nSuccessfully verified valid signatures.\nModified documents produced invalid signature verification."
+      },
+      {
+        "name": "Title 2",
+        "type": "PLACEHOLDER (14)",
+        "left": 0,
+        "top": 12700,
+        "width": 10515600,
+        "height": 944563,
+        "text": "Experimental Results"
+      },
+      {
+        "name": "Date Placeholder 3",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6557963,
+        "width": 2209800,
+        "height": 300037,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Footer Placeholder 4",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      },
+      {
+        "name": "Slide Number Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 9629775,
+        "top": 6492875,
+        "width": 1979613,
+        "height": 365125,
+        "text": "13"
+      },
+      {
+        "name": "TextBox 2",
+        "type": "TEXT_BOX (17)",
+        "left": 5681663,
+        "top": 1490663,
+        "width": 6219825,
+        "height": 461962,
+        "text": "Report Verification"
+      },
+      {
+        "name": "Picture 5",
+        "type": "PICTURE (13)",
+        "left": 5916613,
+        "top": 2311400,
+        "width": 1893887,
+        "height": 3295650
+      },
+      {
+        "name": "TextBox 7",
+        "type": "TEXT_BOX (17)",
+        "left": 8634413,
+        "top": 1490663,
+        "width": 2713037,
+        "height": 461962,
+        "text": "After modification"
+      },
+      {
+        "name": "Picture 9",
+        "type": "PICTURE (13)",
+        "left": 8888413,
+        "top": 2311400,
+        "width": 1973262,
+        "height": 3295650
+      }
+    ]
+  },
+  {
+    "slide_num": 14,
+    "shapes": [
+      {
+        "name": "Content Placeholder 1",
+        "type": "TABLE (19)",
+        "left": 1304925,
+        "top": 957263,
+        "width": 7891463,
+        "height": 5165725,
+        "table": [
+          [
+            "Security Requirement",
+            "Technique Used"
+          ],
+          [
+            "Confidentiality",
+            "AES-256-GCM"
+          ],
+          [
+            "Post-Quantum Key Establishment",
+            "ML-KEM-768"
+          ],
+          [
+            "Integrity",
+            "SHA-256 + AES-GCM authentication"
+          ],
+          [
+            "Digital Authentication",
+            "ML-DSA-65"
+          ],
+          [
+            "User Authentication",
+            "JWT + Argon2"
+          ],
+          [
+            "Authorization",
+            "Role-Based Access Control"
+          ],
+          [
+            "Auditability",
+            "Audit Logs"
+          ],
+          [
+            "Report Tamper Detection",
+            "ML-DSA Verification"
+          ]
+        ]
+      },
+      {
+        "name": "Title 2",
+        "type": "PLACEHOLDER (14)",
+        "left": 0,
+        "top": 12700,
+        "width": 10515600,
+        "height": 944563,
+        "text": "Security Analysis"
+      },
+      {
+        "name": "Date Placeholder 3",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6557963,
+        "width": 2209800,
+        "height": 300037,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Footer Placeholder 4",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      },
+      {
+        "name": "Slide Number Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 9629775,
+        "top": 6492875,
+        "width": 1979613,
+        "height": 365125,
+        "text": "14"
+      }
+    ]
+  },
+  {
+    "slide_num": 15,
+    "shapes": [
+      {
+        "name": "Content Placeholder 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 838200,
+        "top": 1582738,
+        "width": 10515600,
+        "height": 4054475,
+        "text": "Developed a Post-Quantum Cryptography based Hospital Management System.\nProvides separate Patient, Doctor, and Admin portals.\nUses ML-KEM-768 for post-quantum key establishment.\nUses AES-256-GCM, SHA-256, and ML-DSA-65 for data security and medical-report verification.\nSuccessfully demonstrates secure report signing and tamper detection.\nThe current system provides the foundation for a scalable multi-hospital healthcare platform.\n"
+      },
+      {
+        "name": "Title 2",
+        "type": "PLACEHOLDER (14)",
+        "left": 838200,
+        "top": 365125,
+        "width": 10515600,
+        "height": 1325563,
+        "text": "Conclusion"
+      },
+      {
+        "name": "Date Placeholder 3",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6557963,
+        "width": 2209800,
+        "height": 300037,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Footer Placeholder 4",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      },
+      {
+        "name": "Slide Number Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 9629775,
+        "top": 6492875,
+        "width": 1979613,
+        "height": 365125,
+        "text": "15"
+      }
+    ]
+  },
+  {
+    "slide_num": 16,
+    "shapes": [
+      {
+        "name": "Content Placeholder 1",
+        "type": "PLACEHOLDER (14)",
+        "left": 503238,
+        "top": 1825625,
+        "width": 10850562,
+        "height": 4351338,
+        "text": "Upgrade the current single-hospital system to a multi-hospital platform.\nAllow multiple hospitals to manage their patients, doctors, appointments, and medical reports independently.\nImplement hospital-level data isolation and access control.\nEnable secure sharing and verification of medical reports across hospitals.\nImprove PQC-based key management for multiple hospitals and users.\nScale the system for large numbers of hospitals and users.\n"
+      },
+      {
+        "name": "Title 2",
+        "type": "PLACEHOLDER (14)",
+        "left": 503238,
+        "top": 365125,
+        "width": 10850562,
+        "height": 1325563,
+        "text": "Future Directions"
+      },
+      {
+        "name": "Date Placeholder 3",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6557963,
+        "width": 2209800,
+        "height": 300037,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Footer Placeholder 4",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      },
+      {
+        "name": "Slide Number Placeholder 5",
+        "type": "PLACEHOLDER (14)",
+        "left": 9629775,
+        "top": 6492875,
+        "width": 1979613,
+        "height": 365125,
+        "text": "16"
+      }
+    ]
+  },
+  {
+    "slide_num": 17,
+    "shapes": [
+      {
+        "name": "Tijdelijke aanduiding voor tekst 5",
+        "type": "TEXT_BOX (17)",
+        "left": 0,
+        "top": 3175,
+        "width": 12192000,
+        "height": 4727575,
+        "text": ".."
+      },
+      {
+        "name": "Title 4",
+        "type": "PLACEHOLDER (14)",
+        "left": 931863,
+        "top": 1536700,
+        "width": 10515600,
+        "height": 1325563,
+        "text": "Thank You"
+      },
+      {
+        "name": "Picture 5",
+        "type": "PICTURE (13)",
+        "left": 215900,
+        "top": 5002213,
+        "width": 1244600,
+        "height": 1244600
+      },
+      {
+        "name": "TextBox 6",
+        "type": "TEXT_BOX (17)",
+        "left": 1652588,
+        "top": 5162550,
+        "width": 5559425,
+        "height": 923925,
+        "text": "Dr. Shyama Prasad Mukherjee International Institute of Information Technology, Naya Raipur\u00a0"
+      },
+      {
+        "name": "Date Placeholder 7",
+        "type": "PLACEHOLDER (14)",
+        "left": 266700,
+        "top": 6518275,
+        "width": 2209800,
+        "height": 300038,
+        "text": "25-11-2026"
+      },
+      {
+        "name": "Slide Number Placeholder 8",
+        "type": "PLACEHOLDER (14)",
+        "left": 9607550,
+        "top": 6453188,
+        "width": 1979613,
+        "height": 365125,
+        "text": "17"
+      },
+      {
+        "name": "Footer Placeholder 12",
+        "type": "PLACEHOLDER (14)",
+        "left": 2859088,
+        "top": 6492875,
+        "width": 6597650,
+        "height": 365125,
+        "text": "International Institute of Information Technology, Naya Raipur"
+      }
+    ]
+  }
+]

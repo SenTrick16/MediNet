@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: pqc-hms-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev --legacy-peer-deps && npm --workspace=@hms/database exec prisma generate && npm --workspace=@hms/database exec prisma db push && npm --workspace=@hms/crypto run build && npm --workspace=@hms/database run build
+    startCommand: npm --workspace=api run start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PQC_MASTER_KEK
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: ENABLE_DEMO_ENDPOINTS
+        value: "false"
+      - key: ENABLE_DEMO_OTP
+        value: "false"
